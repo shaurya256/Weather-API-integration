@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="controls">
+      <div class="search">
+        <input id="cityInput" type="search" placeholder="Enter city (e.g. London)" aria-label="City name">
+        <button id="searchBtn" class="btn">Search</button>
+        <button id="locBtn" class="btn secondary" title="Use browser location">Use my location</button>
+      </div>
+      <div class="options">
+        <label class="unit-toggle">
+          <input id="unitToggle" type="checkbox">
+          <span id="unitLabel">°C</span>
+        </label>
+      </div>
+    </header>
+
+    <section id="card" class="weather-card hidden" aria-live="polite">
+      <div id="loading" class="loading hidden">Loading…</div>
+
+      <div id="error" class="error hidden"></div>
+
+      <div id="result" class="result hidden">
+        <div class="top">
+          <div class="left">
+            <h2 id="city" class="city"></h2>
+            <div id="desc" class="desc"></div>
+          </div>
+          <div class="right">
+            <img id="icon" class="icon" alt="">
+            <div class="temp">
+              <span id="tempValue" class="value"></span>
+              <span id="unit" class="unit"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <div>Feels: <span id="feels"></span></div>
+          <div>Humidity: <span id="humidity"></span>%</div>
+          <div>Wind: <span id="wind"></span> m/s</div>
+        </div>
+
+        <footer class="attribution">
+          Data from <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
